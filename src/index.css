@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-gold: #D4AF37;
+  --color-gold-light: #E6C77B;
+  --color-gold-metallic: #C6A75E;
+  --color-ivory: #F5F0E6;
+  --color-electric-blue: #00AEEF;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-white/90 overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .luxury-shadow {
+    @apply shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+
+  /* Page Gradients */
+  .bg-theme-home {
+    background: linear-gradient(135deg, #2E1A47 0%, #4B2C6F 100%);
+  }
+  
+  .bg-theme-creative {
+    background: linear-gradient(135deg, #4A0F1C 0%, #7A1E2C 100%);
+  }
+  
+  .bg-theme-it {
+    background: linear-gradient(135deg, #0B1C2D 0%, #123A5A 100%);
+  }
+  
+  .bg-theme-music {
+    background: linear-gradient(135deg, #0E3B2E 0%, #146C43 100%);
+  }
+  
+  .bg-theme-recording {
+    background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+  }
+  
+  .bg-theme-contact {
+    background: linear-gradient(135deg, #2B2B2B 0%, #3A3A3A 100%);
+  }
+
+  .bg-theme-store {
+    background: linear-gradient(135deg, #051A10 0%, #0A2A1A 100%);
+  }
+
+  .nav-link-underline {
+    @apply relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+.fade-in-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-in-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
